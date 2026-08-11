@@ -1,0 +1,24 @@
+# ==============================================================================
+# config-repo/application.yml
+# ==============================================================================
+# WHAT: Properties in a file literally named "application.yml" (no service
+#       name prefix) are shared by ALL microservices that use this Config
+#       Server — think of it as the "global defaults" chapter of the manual.
+#
+# WHY:  Tracing + Zipkin config (Topic 2) is identical for every service, so
+#       it belongs here instead of being copy-pasted into product-service.yml
+#       AND api-gateway.yml.
+# ==============================================================================
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0   # trace 100% of requests — fine for local learning,
+                          # lower (e.g. 0.1) in real production (see doc, Topic 2)
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
+  endpoints:
+    web:
+      exposure:
+        include: health,info,refresh,metrics

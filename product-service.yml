@@ -1,0 +1,21 @@
+# ==============================================================================
+# config-repo/product-service.yml
+# ==============================================================================
+# WHAT: Properties specific to the "product-service" application
+#       (spring.application.name=product-service picks this file up).
+#
+# WHY:  This is the file we EDIT LIVE to demonstrate Topic 1 (@RefreshScope).
+#       feature.newCheckout.enabled backs a @RefreshScope bean
+#       (FeatureFlagService). Flip it here, git commit, then POST
+#       /actuator/refresh on product-service — no restart needed.
+# ==============================================================================
+
+feature:
+  newCheckout:
+    enabled: false
+
+pricing:
+  discountPercentage: 10
+
+server:
+  port: 8081

@@ -1,0 +1,18 @@
+# ==============================================================================
+# config-repo/api-gateway.yml
+# ==============================================================================
+# WHAT: Properties specific to "api-gateway". Route definitions live in the
+#       gateway's own bootstrap.yml (see api-gateway module) because Gateway
+#       route config needs to be available very early in startup; business
+#       toggles like this one are fine coming from the Config Server.
+# ==============================================================================
+
+server:
+  port: 8080
+
+jwt:
+  # Symmetric secret used to sign/verify demo JWTs. In real production this
+  # would come from a secrets manager (Vault/AWS Secrets Manager), NOT a
+  # plaintext Git file — this is simplified for learning purposes only.
+  secret: "ThisIsADemoOnlySecretKeyForLearningJWTAuthAtGatewayLevel12345"
+  expirationMs: 3600000
