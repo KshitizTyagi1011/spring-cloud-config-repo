@@ -12,7 +12,7 @@
 
 feature:
   newCheckout:
-    enabled: false
+    enabled: true
 
 pricing:
   discountPercentage: 10
